@@ -153,7 +153,8 @@ test('switch off: no rendered page mentions peak-pay or paddle', { skip: paddle.
   for (const p of paths) {
     const { body } = await get(p);
     assert.ok(!/peak-pay|qm-pay|peakpay/i.test(body), p + ' mentions peak-pay');
-    assert.ok(!/paddle/i.test(body.replace(RESELLERS, '')), p + ' mentions paddle');
+    // the privacy page describes purchases made through Paddle in Nov-Dec 2026, which keep working (17 Dec 2026)
+    if (p !== '/privacy') assert.ok(!/paddle/i.test(body.replace(RESELLERS, '')), p + ' mentions paddle');
   }
 });
 
