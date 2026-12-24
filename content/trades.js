@@ -7,7 +7,7 @@ const load = (key, label) => '<p><button type="button" class="btn ghost" data-pr
 
 const CONTRACTOR = {
   title: 'Free Contractor & Tradesman Quote Template: Word, Excel, PDF',
-  desc: 'Free contractor and tradesman quote template in Word, Excel and PDF, or fill it in online. UK version with VAT line, payment terms and acceptance.',
+  desc: 'Free contractor and tradesman quote template to download in Word, Excel or PDF, or fill in online. UK version with a VAT line, payment terms, validity and acceptance.',
   h1: 'Contractor and tradesman quote template',
   badge: 'Free download: Word, Excel and PDF',
   lead: 'Download a free contractor quote template in Word, Excel or PDF, or fill one in online and download a finished PDF. The UK tradesman version has a VAT line, payment terms, a validity date and a signature box for the client.',
