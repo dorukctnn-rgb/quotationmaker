@@ -525,5 +525,7 @@ const SHORT_GUIDES = {
 
 // Plumber, builder and IT support pages, rebuilt 10 Nov 2026 (technical audit): content/trade-pages.js
 const { PLUMBER, BUILDER, IT_SUPPORT } = require('./trade-pages');
+// Ten more trade pages, rebuilt 24 Dec 2026: content/trade-pages-2.js. Their entries in SHORT_GUIDES are no longer used.
+const { REBUILT } = require('./trade-pages-2');
 
-module.exports = { PROFESSION_EXTRAS: { contractor: CONTRACTOR, painter: PAINTER, mechanic: MECHANIC, 'web-designer': WEB_DESIGNER, plumber: PLUMBER, builder: BUILDER, 'it-support': IT_SUPPORT }, SHORT_GUIDES };
+module.exports = { PROFESSION_EXTRAS: Object.assign({ contractor: CONTRACTOR, painter: PAINTER, mechanic: MECHANIC, 'web-designer': WEB_DESIGNER, plumber: PLUMBER, builder: BUILDER, 'it-support': IT_SUPPORT }, REBUILT), SHORT_GUIDES };
