@@ -13,20 +13,12 @@
     "/how-to-send-a-quote-to-a-client",
     "/quotation-confirmation",
     "/quote-acceptance-template",
-    "/quote-template-architect",
-    "/quote-template-cleaner",
     "/quote-template-consultant",
     "/quote-template-contractor",
-    "/quote-template-electrician",
-    "/quote-template-flooring",
-    "/quote-template-graphic-designer",
-    "/quote-template-hvac",
-    "/quote-template-landscaper",
     "/quote-template-mechanic",
     "/quote-template-painter",
-    "/quote-template-photographer",
     "/quote-template-web-designer",
-    "/quote-template-wedding-planner",
     "/revised-quotation"
-  ]
+  ],
+  "released": "24 Dec 2026: nine trade pages (architect, cleaner, electrician, flooring, graphic-designer, hvac, landscaper, photographer, wedding-planner) left the list. The traffic it protected ended with the November 2026 core update (4,826 impressions in the week to 20 Nov, 130 in the week to 22 Dec), and the pages were rebuilt: content/trade-pages-2.js."
 }

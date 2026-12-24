@@ -6,6 +6,7 @@ const app = require('../server');
 const { COUNTRIES } = require('../content/countries');
 const { COUNTRY_PAGES } = require('../content/country-pages');
 const { PLUMBER, BUILDER, IT_SUPPORT } = require('../content/trade-pages');
+const { REBUILT: NEW_TRADES, REBUILT_UPDATED } = require('../content/trade-pages-2');
 const { LABOUR_PAGES } = require('../content/labour-quotation');
 
 const SITE = 'https://www.getquotationmaker.com';
@@ -156,6 +157,39 @@ test('the three rebuilt trade pages are linked from the home page and listed in 
     const m = sm.match(new RegExp('<loc>' + SITE.replace(/\./g, '\\.') + '/' + slug + '</loc>\\s*<lastmod>([^<]+)</lastmod>'));
     assert.ok(m, slug + ' in the sitemap with lastmod');
     assert.strictEqual(m[1], '2026-11-10', slug + ' lastmod');
+  }
+});
+
+// The ten trade pages rebuilt on 24 Dec 2026: each has its own text, a worked example that matches the tool, and its own FAQ.
+test('ten rebuilt trade pages: own content, examples that load, sums that add up, no shared paragraphs', async () => {
+  const sm = (await get('/sitemap.xml')).body;
+  const seen = new Map();
+  assert.strictEqual(Object.keys(NEW_TRADES).length, 10);
+  for (const [key, def] of Object.entries(NEW_TRADES)) {
+    const slug = 'quote-template-' + key;
+    const { status, body } = await get('/' + slug);
+    assert.strictEqual(status, 200, slug);
+    assert.ok(words(def.guide + ' ' + def.faq.map(f => f.q + ' ' + f.a).join(' ')) >= 500, slug + ' words: ' + words(def.guide));
+    assert.ok(def.title.length <= 60 && titleOf(body) === def.title.replace(/&/g, '&amp;'), slug + ' title');
+    assert.ok(def.desc.length >= 110 && def.desc.length <= 155, slug + ' description length ' + def.desc.length);
+    assert.ok(!body.includes('A valid-until date, so the client knows how long the price holds'), slug + ' no longer shows the generic checklist');
+    assert.ok(sm.includes('<loc>' + SITE + '/' + slug + '</loc><lastmod>' + REBUILT_UPDATED) || new RegExp(slug + '</loc>\\s*<lastmod>' + REBUILT_UPDATED).test(sm), slug + ' sitemap date');
+    for (const k of [...body.matchAll(/data-preset="([^"]+)"/g)].map(m => m[1])) assert.ok(body.includes('"' + k + '":{'), slug + ' preset ' + k + ' is loaded into the tool');
+    // the first table is the example: line amounts add up to the total shown
+    const rows = [...def.guide.match(/<table>[\s\S]*?<\/table>/)[0].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(m => [...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => c[1].replace(/<[^>]+>/g, '')));
+    const num = t => Number(t.replace(/[^\d.]/g, ''));
+    const lines = rows.filter(r => r.length === 4), tax = rows.filter(r => r.length === 2 && / at \d/.test(r[0]));
+    const total = num(rows[rows.length - 1][1]);
+    for (const r of lines) assert.ok(Math.abs(num(r[1]) * num(r[2]) - num(r[3])) < 0.006, slug + ' line: ' + r.join(' | '));
+    assert.ok(Math.abs(lines.reduce((a, r) => a + num(r[3]), 0) + tax.reduce((a, r) => a + num(r[1]), 0) - total) < 0.006, slug + ' total ' + total);
+    // no paragraph or answer appears on two of these pages, apart from the one line under the example
+    for (const t of [...def.guide.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1]).concat(def.faq.map(f => f.a))) {
+      const text = t.replace(/<[^>]+>/g, '').trim();
+      if (text.length < 80 || /^(This is the first (example|sample) in the tool|Source: )/.test(text)) continue;
+      assert.ok(!seen.has(text), slug + ' repeats ' + seen.get(text) + ': ' + text.slice(0, 60));
+      seen.set(text, slug);
+    }
+    assert.ok(jsonld(body).some(x => x['@type'] === 'FAQPage' && x.mainEntity.length === def.faq.length), slug + ' FAQ markup');
   }
 });
 

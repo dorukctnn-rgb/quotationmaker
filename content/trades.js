@@ -7,7 +7,7 @@ const load = (key, label) => '<p><button type="button" class="btn ghost" data-pr
 
 const CONTRACTOR = {
   title: 'Free Contractor & Tradesman Quote Template: Word, Excel, PDF',
-  desc: 'Free contractor and tradesman quote template to download in Word, Excel or PDF, or fill in online. UK version with a VAT line, payment terms, validity and acceptance.',
+  desc: 'Free contractor and tradesman quote template in Word, Excel and PDF, or fill it in online. UK version with VAT line, payment terms and acceptance.',
   h1: 'Contractor and tradesman quote template',
   badge: 'Free download: Word, Excel and PDF',
   lead: 'Download a free contractor quote template in Word, Excel or PDF, or fill one in online and download a finished PDF. The UK tradesman version has a VAT line, payment terms, a validity date and a signature box for the client.',
@@ -525,5 +525,7 @@ const SHORT_GUIDES = {
 
 // Plumber, builder and IT support pages, rebuilt 10 Nov 2026 (technical audit): content/trade-pages.js
 const { PLUMBER, BUILDER, IT_SUPPORT } = require('./trade-pages');
+// Ten more trade pages, rebuilt 24 Dec 2026: content/trade-pages-2.js. Their entries in SHORT_GUIDES are no longer used.
+const { REBUILT } = require('./trade-pages-2');
 
-module.exports = { PROFESSION_EXTRAS: { contractor: CONTRACTOR, painter: PAINTER, mechanic: MECHANIC, 'web-designer': WEB_DESIGNER, plumber: PLUMBER, builder: BUILDER, 'it-support': IT_SUPPORT }, SHORT_GUIDES };
+module.exports = { PROFESSION_EXTRAS: Object.assign({ contractor: CONTRACTOR, painter: PAINTER, mechanic: MECHANIC, 'web-designer': WEB_DESIGNER, plumber: PLUMBER, builder: BUILDER, 'it-support': IT_SUPPORT }, REBUILT), SHORT_GUIDES };

@@ -89,8 +89,8 @@ test('the three of the five that were left out of the counter now load it once, 
 
 // ---------------------------------------------------------------- 2. the frozen pages
 test('a frozen page gets no footer country group and no longer trade list; every other page does', async () => {
-  assert.ok(FROZEN_PATHS.length >= 26, 'the traffic list of 16 Nov 2026 and the skip list are in it');
-  for (const p of ['/', '/blog', '/free-quote-generator-netherlands', '/quote-template-contractor', '/quote-template-cleaner', '/how-to-send-a-quote-to-a-client']) assert.ok(isFrozen(p), p + ' is frozen');
+  assert.ok(FROZEN_PATHS.length >= 17, 'the traffic list of 16 Nov 2026 (less the nine pages released on 24 Dec) and the skip list are in it');
+  for (const p of ['/', '/blog', '/free-quote-generator-netherlands', '/quote-template-contractor', '/quote-template-painter', '/how-to-send-a-quote-to-a-client']) assert.ok(isFrozen(p), p + ' is frozen');
   const paths = await sitemapPaths();
   for (const p of paths) {
     const body = (await get(p)).body;
